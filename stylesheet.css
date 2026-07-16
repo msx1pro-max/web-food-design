@@ -1,0 +1,29 @@
+body{
+    width: 40%;
+    height: 300px;
+    font-family: 'Times New Roman', Times, serif;
+}
+nav {
+    text-align: center;
+    color: red;
+    background-color: aqua;
+    padding: 5px;
+}
+body{
+    text-align: center;
+    color: red;
+    background-color: aqua;
+    padding: 5px;
+}
+p:first-of-type{
+    color: black;
+}
+p:nth-of-type(2){
+    color:azure;
+}
+p:nth-of-type(3){
+    color: pink;
+}
+p:nth-of-type(4){
+    color: blue;
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food-Tii · Order</title>
+    <!-- Google Font for lively feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #fff7f0 0%, #fdefe6 100%);
+            padding: 2rem 1.5rem;
+        }
+
+        /* main order card */
+        .order-card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 40px 40px;
+            padding: 2.8rem 2.5rem 3rem;
+            box-shadow: 0 30px 60px rgba(230, 120, 50, 0.15), 0 12px 28px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 215, 190, 0.4);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .order-card:hover {
+            transform: scale(1.01);
+        }
+
+        /* header */
+        .order-header {
+            margin-bottom: 2.2rem;
+        }
+
+        .order-header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e65c2e, #f9a15b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+            border-bottom: 4px solid #f9a15b;
+        }
+
+        .order-header .sub {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #5a3f2f;
+            margin-top: 0.4rem;
+            background: rgba(249, 161, 91, 0.08);
+            display: inline-block;
+            padding: 0.2rem 1.8rem;
+            border-radius: 40px;
+        }
+
+        /* quantity selector */
+        .qty-group {
+            margin: 2rem 0 2.2rem;
+        }
+
+        .qty-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #3d2a1f;
+            margin-bottom: 0.6rem;
+        }
+
+        .qty-group select {
+            width: 100%;
+            max-width: 200px;
+            padding: 0.9rem 1.8rem;
+            border: 2px solid #f0d5c4;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-family: 'Inter', 'Times New Roman', serif;
+            background: white;
+            color: #2d1c12;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(230, 120, 50, 0.04);
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23e65c2e" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1.5rem center;
+            background-size: 16px;
+        }
+
+        .qty-group select:focus {
+            border-color: #e65c2e;
+            box-shadow: 0 0 0 4px rgba(230, 92, 46, 0.15);
+            transform: scale(1.02);
+            background-color: #fffcf9;
+        }
+
+        .qty-group select option {
+            font-weight: 500;
+            padding: 0.3rem;
+        }
+
+        /* order button */
+        .order-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #e65c2e, #f0824a);
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.9rem 3rem;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(230, 92, 46, 0.25);
+            transition: all 0.25s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.5px;
+            min-width: 180px;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(230, 92, 46, 0.35);
+            background: linear-gradient(145deg, #d15228, #e9743a);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* back link (tiny) */
+        .back-link {
+            display: inline-block;
+            margin-top: 1.8rem;
+            font-weight: 500;
+            color: #7a5a44;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: 0.15s;
+            font-size: 0.95rem;
+        }
+
+        .back-link:hover {
+            border-bottom-color: #e65c2e;
+            color: #e65c2e;
+        }
+
+        /* lively footer */
+        .order-footer {
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #7a5a44;
+            border-top: 2px solid #f0d5c4;
+            padding-top: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .order-footer span {
+            font-weight: 600;
+            color: #e65c2e;
+        }
+
+        /* responsive */
+        @media (max-width: 480px) {
+            .order-card {
+                padding: 2rem 1.2rem;
+            }
+            .order-header h1 {
+                font-size: 1.8rem;
+            }
+            .order-btn {
+                min-width: 140px;
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+            .qty-group select {
+                max-width: 160px;
+                padding: 0.8rem 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="order-card">
+        <!-- header -->
+        <div class="order-header">
+            <h1>🍜 Food-Tii</h1>
+            <div class="sub">📦 place your order</div>
+        </div>
+
+        <!-- quantity selector -->
+        <div class="qty-group">
+            <label for="qtySelect">🔢 Place Your Order?</label>
+            <select id="qtySelect">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+            </select>
+        </div>
+
+        <!-- order button (links to product page as in original) -->
+        <a href="3_web_for_sellin_product.html" class="order-btn">✅ Order now</a>
+
+        <!-- back link (extra touch) -->
+        <br>
+        <a href="3_web_for_sellin_product.html" class="back-link">← back to menu</a>
+
+        <!-- lively footer -->
+        <div class="order-footer">
+            <span>✦</span> fresh & fast <span>✦</span>
+        </div>
+    </div>
+</body>
+</html>

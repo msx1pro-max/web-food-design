@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food-Tii · Login</title>
+    <!-- Google Font for a lively touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* ----- global reset & base ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #fff3e9 0%, #fde7db 100%);
+            padding: 1.5rem;
+        }
+
+        /* ----- lively login card ----- */
+        .login-card {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 40px 40px;
+            padding: 2.8rem 2.5rem 3rem;
+            box-shadow: 0 30px 60px rgba(220, 110, 50, 0.18), 0 12px 28px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 210, 185, 0.5);
+            transition: transform 0.2s ease;
+            text-align: center;
+        }
+
+        .login-card:hover {
+            transform: scale(1.01);
+        }
+
+        /* ----- header with food-tii flair ----- */
+        .login-header {
+            margin-bottom: 2.2rem;
+        }
+
+        .login-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e65c2e, #f9a15b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+            border-bottom: 4px solid #f9a15b;
+            margin-bottom: 0.4rem;
+        }
+
+        .login-header .sub {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6a4c3a;
+            background: rgba(249, 161, 91, 0.12);
+            display: inline-block;
+            padding: 0.25rem 1.6rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ----- form fields ----- */
+        .field {
+            margin-bottom: 1.4rem;
+            text-align: left;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #3d2a1f;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 0.85rem 1.4rem;
+            border: 2px solid #f0d5c4;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-family: 'Inter', 'Times New Roman', serif;
+            background: white;
+            transition: all 0.2s;
+            color: #2d1c12;
+            font-weight: 500;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(230, 120, 50, 0.03);
+        }
+
+        .field input:focus {
+            border-color: #e65c2e;
+            box-shadow: 0 0 0 4px rgba(230, 92, 46, 0.15);
+            transform: scale(1.01);
+            background: #fffcf9;
+        }
+
+        .field input::placeholder {
+            color: #b3927e;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        /* ----- action row (back + login) ----- */
+        .action-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            border: 2px solid transparent;
+            min-width: 120px;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-back {
+            background: #f0e3db;
+            color: #4f3729;
+            border-color: #dccbc0;
+        }
+
+        .btn-back:hover {
+            background: #e5d4c9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            border-color: #cbb4a5;
+        }
+
+        .btn-login {
+            background: linear-gradient(145deg, #e65c2e, #f0824a);
+            color: white;
+            box-shadow: 0 8px 18px rgba(230, 92, 46, 0.25);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 28px rgba(230, 92, 46, 0.35);
+            background: linear-gradient(145deg, #d15228, #e9743a);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ----- extra little spark ----- */
+        .login-footer {
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #7a5a44;
+            border-top: 2px solid #f0d5c4;
+            padding-top: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .login-footer span {
+            font-weight: 600;
+            color: #e65c2e;
+        }
+
+        /* responsive */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem 1.2rem;
+            }
+            .login-header h1 {
+                font-size: 1.8rem;
+            }
+            .action-btn {
+                min-width: 100px;
+                padding: 0.7rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <!-- header -->
+        <div class="login-header">
+            <h1>🍜 Food-Tii</h1>
+            <div class="sub">welcome back · login</div>
+        </div>
+
+        <!-- username -->
+        <div class="field">
+            <label>👤 Username / G-mail</label>
+            <input type="text" placeholder="Username or email">
+        </div>
+
+        <!-- password -->
+        <div class="field">
+            <label>🔒 Password</label>
+            <input type="password" placeholder="Enter your password">
+        </div>
+
+        <!-- action row : Back + Login (exactly as requested) -->
+        <div class="action-row">
+            <a href="#" class="action-btn btn-back">← Back</a>
+            <a href="#" class="action-btn btn-login">Login →</a>
+        </div>
+
+        <!-- tiny footer for liveliness -->
+        <div class="login-footer">
+            <span>✦</span> hungry? let's order <span>✦</span>
+        </div>
+    </div>
+</body>
+</html>

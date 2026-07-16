@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food-Tii · Menu</title>
+    <!-- Google Font for lively feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Times New Roman', serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff7f0 0%, #fdefe6 100%);
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* main card */
+        .product-card {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 40px 40px;
+            padding: 2.5rem 2.2rem 2.8rem;
+            box-shadow: 0 30px 60px rgba(230, 120, 50, 0.13), 0 12px 28px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 215, 190, 0.4);
+            text-align: center;
+        }
+
+        /* header */
+        .menu-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .menu-header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e65c2e, #f9a15b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+            border-bottom: 4px solid #f9a15b;
+        }
+
+        .menu-header p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #5a3f2f;
+            margin-top: 0.5rem;
+            background: rgba(249, 161, 91, 0.08);
+            display: inline-block;
+            padding: 0.2rem 1.8rem;
+            border-radius: 40px;
+        }
+
+        /* product grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem 1.5rem;
+            margin: 2rem 0 2.2rem;
+        }
+
+        .product-item {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem 1rem 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 2px solid #f0d5c4;
+            transition: all 0.25s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-item:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: #e65c2e;
+            box-shadow: 0 16px 32px rgba(230, 92, 46, 0.10);
+        }
+
+        .product-item img {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            aspect-ratio: 1/1;
+            object-fit: contain;
+            border-radius: 24px;
+            background: #fcf6f0;
+            padding: 0.3rem;
+            transition: 0.2s;
+        }
+
+        .product-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .product-item .name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #2d1c12;
+            margin-top: 0.6rem;
+        }
+
+        .product-item .price {
+            font-weight: 600;
+            color: #e65c2e;
+            background: #fff0e8;
+            padding: 0.15rem 1rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            margin: 0.3rem 0 0.6rem;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #e65c2e, #f0824a);
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(230, 92, 46, 0.2);
+            transition: all 0.2s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.3px;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 20px rgba(230, 92, 46, 0.3);
+            background: linear-gradient(145deg, #d15228, #e9743a);
+        }
+
+        /* back button row */
+        .back-row {
+            margin-top: 1.8rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 0.75rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            background: #f0e3db;
+            color: #4f3729;
+            border: 2px solid #dccbc0;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .back-btn:hover {
+            background: #e5d4c9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+            border-color: #cbb4a5;
+        }
+
+        /* small note */
+        .menu-note {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: #7a5a44;
+            opacity: 0.8;
+            border-top: 2px solid #f0d5c4;
+            padding-top: 1.2rem;
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .product-card {
+                padding: 1.8rem 1rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            .product-item img {
+                max-width: 110px;
+            }
+            .menu-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="product-card">
+        <!-- header -->
+        <div class="menu-header">
+            <h1>🍔 Food-Tii · Menu</h1>
+            <p>🔥 pick your favorite</p>
+        </div>
+
+        <!-- product grid -->
+        <div class="product-grid">
+            <!-- Burger S -->
+            <div class="product-item">
+                <img src="1_burgursizeS.png" alt="Burger King size S">
+                <div class="name">Burger King S</div>
+                <div class="price">$4</div>
+                <a href="4_Order.html" class="order-btn">Order</a>
+            </div>
+            <!-- Burger M -->
+            <div class="product-item">
+                <img src="1_burgursizeM.png" alt="Burger King size M">
+                <div class="name">Burger King M</div>
+                <div class="price">$6</div>
+                <a href="4_Order.html" class="order-btn">Order</a>
+            </div>
+            <!-- Burger L -->
+            <div class="product-item">
+                <img src="1_burgursizeL.png" alt="Burger King size L">
+                <div class="name">Burger King L</div>
+                <div class="price">$8</div>
+                <a href="4_Order.html" class="order-btn">Order</a>
+            </div>
+            <!-- Fries Rice -->
+            <div class="product-item">
+                <img src="2_Fries_Rice.png" alt="Fries Rice">
+                <div class="name">Fries Rice</div>
+                <div class="price">$2</div>
+                <a href="4_Order.html" class="order-btn">Order</a>
+            </div>
+        </div>
+
+        <!-- back button (exactly as requested) -->
+        <div class="back-row">
+            <a href="2_Sign_In.html" class="back-btn">← Back</a>
+        </div>
+
+        <!-- tiny lively footer -->
+        <div class="menu-note">
+            ⚡ crispy & juicy · order now ⚡
+        </div>
+    </div>
+</body>
+</html>

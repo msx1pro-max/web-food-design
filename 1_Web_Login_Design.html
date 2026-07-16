@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food-Tii · lively register</title>
+    <!-- Google Font & simple reset -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fff7f0 0%, #fdefe6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* main card */
+        .register-card {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 40px 40px;
+            padding: 2.5rem 2.8rem 3rem;
+            box-shadow: 0 30px 60px rgba(230, 120, 50, 0.15), 0 12px 28px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 215, 190, 0.4);
+            transition: all 0.2s;
+        }
+
+        /* header area */
+        .hero-header {
+            text-align: center;
+            margin-bottom: 2.2rem;
+            position: relative;
+        }
+
+        .hero-header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e65c2e, #f9a15b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding-bottom: 0.2rem;
+            border-bottom: 4px solid #f9a15b;
+        }
+
+        .hero-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #3d2a1f;
+            margin-top: 0.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-header p {
+            color: #7a5a44;
+            font-weight: 400;
+            font-size: 1rem;
+            margin-top: 0.3rem;
+            background: rgba(249, 161, 91, 0.1);
+            display: inline-block;
+            padding: 0.2rem 1.4rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* form fields */
+        .field-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #3d2a1f;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .field-group input,
+        .field-group select {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            border: 2px solid #f0d5c4;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            transition: all 0.2s;
+            color: #2d1c12;
+            font-weight: 500;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(230, 120, 50, 0.03);
+        }
+
+        .field-group input:focus,
+        .field-group select:focus {
+            border-color: #e65c2e;
+            box-shadow: 0 0 0 4px rgba(230, 92, 46, 0.15);
+            transform: scale(1.01);
+            background: #fffcf9;
+        }
+
+        .field-group input::placeholder {
+            color: #b3927e;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        /* inline select (date) */
+        .dob-row {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .dob-row select {
+            flex: 1 1 0;
+            min-width: 70px;
+            padding: 0.8rem 0.8rem;
+            background: white;
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e65c2e" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 14px;
+        }
+
+        /* gender row */
+        .gender-group {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #fff5ef;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            border: 2px solid #f0d5c4;
+        }
+
+        .gender-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 500;
+            color: #3d2a1f;
+            cursor: pointer;
+        }
+
+        .gender-group input[type="radio"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #cbad99;
+            border-radius: 50%;
+            margin-right: 0.2rem;
+            transition: 0.1s;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .gender-group input[type="radio"]:checked {
+            border-color: #e65c2e;
+            background-color: #e65c2e;
+            box-shadow: inset 0 0 0 4px white, 0 0 0 1px #e65c2e;
+        }
+
+        .gender-group input[type="radio"]:focus {
+            outline: 2px solid #f9a15b;
+            outline-offset: 2px;
+        }
+
+        /* checkbox + terms */
+        .terms-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0 1rem;
+            background: #faf1ea;
+            padding: 0.7rem 1.4rem;
+            border-radius: 60px;
+            border: 2px solid #f0d5c4;
+        }
+
+        .terms-group input[type="checkbox"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #cbad99;
+            border-radius: 8px;
+            transition: 0.1s;
+            cursor: pointer;
+            flex-shrink: 0;
+            background: white;
+            position: relative;
+        }
+
+        .terms-group input[type="checkbox"]:checked {
+            background: #e65c2e;
+            border-color: #e65c2e;
+        }
+
+        .terms-group input[type="checkbox"]:checked::after {
+            content: "✓";
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .terms-group label {
+            font-weight: 500;
+            color: #3d2a1f;
+        }
+
+        .terms-group a {
+            color: #e65c2e;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: 0.15s;
+        }
+
+        .terms-group a:hover {
+            border-bottom-color: #e65c2e;
+        }
+
+        /* create account button (mark styled as big button) */
+        .action-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #e65c2e, #f0824a);
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.9rem 2.6rem;
+            border-radius: 60px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 16px rgba(230, 92, 46, 0.25);
+            transition: all 0.25s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.02) translateY(-3px);
+            box-shadow: 0 14px 28px rgba(230, 92, 46, 0.35);
+            background: linear-gradient(145deg, #d15228, #e9743a);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .signin-link {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-weight: 500;
+            color: #4f3729;
+        }
+
+        .signin-link a {
+            color: #e65c2e;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: 0.15s;
+            margin-left: 0.2rem;
+        }
+
+        .signin-link a:hover {
+            border-bottom-color: #e65c2e;
+        }
+
+        /* small polish */
+        .field-group .hint {
+            font-size: 0.8rem;
+            color: #ab8a76;
+            margin-left: 0.8rem;
+            font-weight: 400;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f0d5c4, transparent);
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .register-card {
+                padding: 1.8rem 1.2rem;
+            }
+            .hero-header h1 {
+                font-size: 1.8rem;
+            }
+            .hero-header h2 {
+                font-size: 1.3rem;
+            }
+            .dob-row {
+                flex-direction: column;
+            }
+            .gender-group {
+                gap: 0.8rem;
+                padding: 0.8rem 1rem;
+            }
+        }
+
+        /* remove default mark style, but keep link */
+        mark {
+            background: transparent;
+            color: inherit;
+        }
+
+        /* extra love for selects */
+        select option {
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <!-- header -->
+        <div class="hero-header">
+            <h1>🍜 Food-Tii</h1>
+            <h2>Create Your Account</h2>
+            <p>✨ fill in the details below to register</p>
+        </div>
+
+        <!-- form (no wrapping form tag, as per original) -->
+        <!-- full name -->
+        <div class="field-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="🕴️ Enter your full name">
+        </div>
+
+        <!-- email -->
+        <div class="field-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="✉️ Enter your email Address">
+        </div>
+
+        <!-- username -->
+        <div class="field-group">
+            <label>Username</label>
+            <input type="text" placeholder="🕴️ Choose a username">
+        </div>
+
+        <!-- password -->
+        <div class="field-group">
+            <label>Password</label>
+            <input type="password" placeholder="🔒 Create a password 👀">
+        </div>
+
+        <!-- confirm password -->
+        <div class="field-group">
+            <label>Confirm Password</label>
+            <input type="password" placeholder="🔒 Confirm a password 👀">
+        </div>
+
+        <!-- date of birth -->
+        <div class="field-group">
+            <label>Date of Birth</label>
+            <div class="dob-row">
+                <select>
+<option>Date</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+<option>13</option>
+<option>14</option>
+<option>15</option>
+<option>16</option>
+<option>17</option>
+<option>18</option>
+<option>19</option>
+<option>20</option>
+<option>21</option>
+<option>22</option>
+<option>23</option>
+<option>24</option>
+<option>25</option>
+<option>26</option>
+<option>27</option>
+<option>28</option>
+<option>29</option>
+<option>30</option>
+<option>31</option>
+
+                </select>
+                <select>
+<option>Month</option>
+<option>January</option>
+<option>February</option>
+<option>March</option>
+<option>April</option>
+<option>May</option>
+<option>June</option>
+<option>July</option>
+<option>August</option>
+<option>September</option>
+<option>October</option>
+<option>November</option>
+<option>December</option>
+                </select>
+                <select>
+<option>Year</option>
+<!-- compact year range 1960-2100 (preserved) -->
+<option>1960</option>
+<option>1961</option>
+<option>1962</option>
+<option>1963</option>
+<option>1964</option>
+<option>1965</option>
+<option>1966</option>
+<option>1967</option>
+<option>1968</option>
+<option>1969</option>
+<option>1970</option>
+<option>1971</option>
+<option>1972</option>
+<option>1973</option>
+<option>1974</option>
+<option>1975</option>
+<option>1976</option>
+<option>1977</option>
+<option>1978</option>
+<option>1979</option>
+<option>1980</option>
+<option>1981</option>
+<option>1982</option>
+<option>1983</option>
+<option>1984</option>
+<option>1985</option>
+<option>1986</option>
+<option>1987</option>
+<option>1988</option>
+<option>1989</option>
+<option>1990</option>
+<option>1991</option>
+<option>1992</option>
+<option>1993</option>
+<option>1994</option>
+<option>1995</option>
+<option>1996</option>
+<option>1997</option>
+<option>1998</option>
+<option>1999</option>
+<option>2000</option>
+<option>2001</option>
+<option>2002</option>
+<option>2003</option>
+<option>2004</option>
+<option>2005</option>
+<option>2006</option>
+<option>2007</option>
+<option>2008</option>
+<option>2009</option>
+<option>2010</option>
+<option>2011</option>
+<option>2012</option>
+<option>2013</option>
+<option>2014</option>
+<option>2015</option>
+<option>2016</option>
+<option>2017</option>
+<option>2018</option>
+<option>2019</option>
+<option>2020</option>
+<option>2021</option>
+<option>2022</option>
+<option>2023</option>
+<option>2024</option>
+<option>2025</option>
+<option>2026</option>
+<option>2027</option>
+<option>2028</option>
+<option>2029</option>
+<option>2030</option>
+<option>2031</option>
+<option>2032</option>
+<option>2033</option>
+<option>2034</option>
+<option>2035</option>
+<option>2036</option>
+<option>2037</option>
+<option>2038</option>
+<option>2039</option>
+<option>2040</option>
+<option>2041</option>
+<option>2042</option>
+<option>2043</option>
+<option>2044</option>
+<option>2045</option>
+<option>2046</option>
+<option>2047</option>
+<option>2048</option>
+<option>2049</option>
+<option>2050</option>
+<option>2051</option>
+<option>2052</option>
+<option>2053</option>
+<option>2054</option>
+<option>2055</option>
+<option>2056</option>
+<option>2057</option>
+<option>2058</option>
+<option>2059</option>
+<option>2060</option>
+<option>2061</option>
+<option>2062</option>
+<option>2063</option>
+<option>2064</option>
+<option>2065</option>
+<option>2066</option>
+<option>2067</option>
+<option>2068</option>
+<option>2069</option>
+<option>2070</option>
+<option>2071</option>
+<option>2072</option>
+<option>2073</option>
+<option>2074</option>
+<option>2075</option>
+<option>2076</option>
+<option>2077</option>
+<option>2078</option>
+<option>2079</option>
+<option>2080</option>
+<option>2081</option>
+<option>2082</option>
+<option>2083</option>
+<option>2084</option>
+<option>2085</option>
+<option>2086</option>
+<option>2087</option>
+<option>2088</option>
+<option>2089</option>
+<option>2090</option>
+<option>2091</option>
+<option>2092</option>
+<option>2093</option>
+<option>2094</option>
+<option>2095</option>
+<option>2096</option>
+<option>2097</option>
+<option>2098</option>
+<option>2099</option>
+<option>2100</option>
+
+                </select>
+            </div>
+        </div>
+
+        <!-- gender -->
+        <div class="field-group">
+            <label>Gender</label>
+            <div class="gender-group">
+                <label><input type="radio" name="gender"> Male</label>
+                <label><input type="radio" name="gender"> Female</label>
+                <label><input type="radio" name="gender"> Other</label>
+            </div>
+        </div>
+
+        <!-- terms & conditions -->
+        <div class="terms-group">
+            <input type="checkbox" id="termsCheck">
+            <label for="termsCheck">I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <!-- create account button (original mark preserved) -->
+        <mark style="background: transparent; color: inherit; display: block;">
+            <a href="#" class="action-btn">🍽️ Create account</a>
+        </mark>
+
+        <!-- sign in link -->
+        <div class="signin-link">
+            Have an account before? <a href="#">Sign in</a>
+        </div>
+    </div>
+</body>
+</html>
